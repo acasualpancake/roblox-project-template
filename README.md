@@ -7,33 +7,35 @@
 - wally (install with rokit)
 - wally-package-types (install with rokit)
 ### Wally
-When you installed packages with wally, make sure you add
 ```json
+// Add this to your default.project.json file under ReplicatedStorage.
+// Otherwise it will not sync installed packages.
+// Do not add if you don't have packages installed.
 "Packages": {
     "$path": "Packages"
 }
 ```
-to your ReplicatedStorage and if needed
 ```json
+// Add this to your default.project.json file under ServerScriptService.
+// Otherwise it will not sync installed server packages.
+// Do not add if you don't have server packages installed.
 "ServerPackages": {
     "$path": "ServerPackages"
 }
 ```
-to your ServerScriptService in your default.project.json.
-
-After installing packages with wally, make sure to run
 ```bash
+# After installing new packages you need to run
 wally-package-types -s sourcemap.json Packages/
+# Otherwise the lsp will not recognize the types from the installed packages.
 ```
-to make the luau lsp recognize types that were imported with the packages.
 
 ### Rojo
-This template uses Rojo. To build, make sure rojo is installed and run
 ```bash
+# Build command.
 rojo build -o "<your_file_name>.rbxlx"
 ```
-this file can be opened in Roblox Studio. Run
 ```bash
+# Start syncing with roblox studio.
+# Make sure the Rojo extension is installed.
 rojo serve
 ```
-to sync all future changes to the project. Make sure the Rojo plugin is installed in Roblox Studio.
